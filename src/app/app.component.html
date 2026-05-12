@@ -1,21 +1,34 @@
 <div class="contenedor">
 
-  <h1>Cambiar Colores</h1>
+  <h1>Carga Asíncrona</h1>
 
-  <div 
-    class="cuadrado"
-    [style.background]="colorSeleccionado">
+  
+  <button (click)="manejarBoton()">
+    {{ elementos.length > 0 ? 'Borrar' : 'Cargar' }}
+  </button>
+
+  
+  <div class="estado">
+
+    <p *ngIf="estado === 'pendiente'">
+      ⏳ Estado: Pendiente
+    </p>
+
+    <p *ngIf="estado === 'cargando'">
+      🔄 Cargando datos...
+    </p>
+
+    <p *ngIf="estado === 'exito'">
+      ✅ Datos cargados correctamente
+    </p>
+
   </div>
 
-  <p [style.color]="colorSeleccionado">
-    {{ colorSeleccionado }}
-  </p>
-
-  <div class="botones">
-    <button (click)="cambiarColor('red')">Rojo</button>
-    <button (click)="cambiarColor('blue')">Azul</button>
-    <button (click)="cambiarColor('green')">Verde</button>
-    <button (click)="cambiarColor('orange')">Naranja</button>
-  </div>
+  
+  <ul *ngIf="elementos.length > 0">
+    <li *ngFor="let item of elementos">
+      {{ item }}
+    </li>
+  </ul>
 
 </div>
